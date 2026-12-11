@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Live map | Dispatch</title>
+<meta name="description" content="Dispatch is a courier operations console: deliveries, riders, zones and reports in one place.">
+<script>(function(){try{var p=localStorage.getItem("dsp-theme")||"system",d=p==="dark"||(p==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.setAttribute("data-theme",d?"dark":"light")}catch(e){}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/console.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body data-page="map" data-title="Live map">
+<div class="shell">
+<aside class="side" id="side"></aside>
+<div class="main">
+<header class="top" id="top"></header>
+<main class="content" id="main">
+<p class="page-sub">A simplified map of Lahore’s ten delivery zones. It is not drawn to scale. Select a rider or a zone to see what is going on.</p>
+<div class="grid map-grid">
+  <section class="panel" aria-labelledby="h-map">
+    <header><h2 id="h-map">Zones and riders</h2>
+      <div class="seg" role="group" aria-label="Show riders" id="rf"><button type="button" data-f="all" aria-pressed="true">All</button><button type="button" data-f="route" aria-pressed="false">On route</button><button type="button" data-f="idle" aria-pressed="false">Idle</button><button type="button" data-f="break" aria-pressed="false">On break</button></div>
+      <button class="btn ghost sm" type="button" id="motion" aria-pressed="false">Pause movement</button>
+    </header>
+    <div class="pbody">
+      <div class="mapbox"><svg id="map" viewBox="0 0 800 560" role="group" aria-label="Map of delivery zones with rider positions"></svg></div>
+      <div class="maplegend" id="maplegend"></div>
+    </div>
+  </section>
+  <section class="panel" id="detail" aria-labelledby="h-detail" aria-live="polite"></section>
+</div>
+</main>
+</div>
+</div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/charts.js"></script>
+<script src="assets/js/map.js"></script>
+</body>
+</html>

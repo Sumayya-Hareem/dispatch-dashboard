@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reports | Dispatch</title>
+<meta name="description" content="Dispatch is a courier operations console: deliveries, riders, zones and reports in one place.">
+<script>(function(){try{var p=localStorage.getItem("dsp-theme")||"system",d=p==="dark"||(p==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.setAttribute("data-theme",d?"dark":"light")}catch(e){}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/console.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body data-page="reports" data-title="Reports">
+<div class="shell">
+<aside class="side" id="side"></aside>
+<div class="main">
+<header class="top" id="top"></header>
+<main class="content" id="main">
+<div class="tools">
+  <div class="seg" role="group" aria-label="Date range" id="range"><button type="button" data-d="7" aria-pressed="false">Last 7 days</button><button type="button" data-d="14" aria-pressed="true">Last 14 days</button><button type="button" data-d="30" aria-pressed="false">Last 30 days</button></div>
+  <span id="range-label" class="muted" style="font-size:.88rem"></span>
+  <span style="flex:1"></span>
+  <button class="btn ghost sm" type="button" id="export">Export CSV</button>
+</div>
+<div class="stats stats-4" id="stats"></div>
+<div class="grid cols-2">
+  <section class="panel" id="p-vol" aria-labelledby="h-vol"><header><h2 id="h-vol">Deliveries per day</h2><p>Orders delivered or closed each day</p></header><div class="pbody"><div id="c-vol"></div></div></section>
+  <section class="panel" id="p-ot" aria-labelledby="h-ot"><header><h2 id="h-ot">On-time rate</h2><p>Share of deliveries that arrived by the promised time</p></header><div class="pbody"><div id="c-ot"></div></div></section>
+</div>
+<div class="grid cols-2" style="margin-top:16px">
+  <section class="panel" id="p-zone" aria-labelledby="h-zone"><header><h2 id="h-zone">Average delivery time by zone</h2><p>Minutes from order to door, over the selected range</p></header><div class="pbody"><div id="c-zone"></div></div></section>
+  <section class="panel" id="p-fail" aria-labelledby="h-fail"><header><h2 id="h-fail">Why deliveries failed</h2><p>Failed deliveries by reason, over the selected range</p></header><div class="pbody"><div id="c-fail"></div></div></section>
+</div>
+</main>
+</div>
+</div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/charts.js"></script>
+<script src="assets/js/reports.js"></script>
+</body>
+</html>

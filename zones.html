@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zones | Dispatch</title>
+<meta name="description" content="Dispatch is a courier operations console: deliveries, riders, zones and reports in one place.">
+<script>(function(){try{var p=localStorage.getItem("dsp-theme")||"system",d=p==="dark"||(p==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.setAttribute("data-theme",d?"dark":"light")}catch(e){}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/console.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body data-page="zones" data-title="Zones">
+<div class="shell">
+<aside class="side" id="side"></aside>
+<div class="main">
+<header class="top" id="top"></header>
+<main class="content" id="main">
+<p class="page-sub">Each working rider can carry about five open orders at a time. A zone is busy at 60% of that or more, and over capacity above 100%.</p>
+<div class="stats stats-3" id="stats"></div>
+<div class="tablewrap">
+  <table class="t" id="tbl">
+    <caption class="sr">Capacity by zone</caption>
+    <thead><tr><th scope="col">Zone</th><th scope="col">Load</th><th scope="col" class="r">Open orders</th><th scope="col" class="r">Riders working</th><th scope="col" class="r">Capacity</th><th scope="col" class="r">Late today</th><th scope="col"><span class="sr">Actions</span></th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+</div>
+<p class="note-line">Capacity is riders working multiplied by five. Riders on a break or offline do not count.</p>
+<dialog class="dlg" id="mvdlg" aria-labelledby="mv-t">
+  <form id="mvf" novalidate>
+    <header><h2 id="mv-t">Move a rider</h2></header>
+    <div class="db">
+      <p class="muted" id="mv-p" style="margin-bottom:12px"></p>
+      <div class="field"><label for="mv-rider">Rider</label><select id="mv-rider"></select><span class="hint" id="mv-h"></span></div>
+    </div>
+    <footer><button class="btn ghost" type="button" id="mv-x">Cancel</button><button class="btn" type="submit">Move rider</button></footer>
+  </form>
+</dialog>
+</main>
+</div>
+</div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/charts.js"></script>
+<script src="assets/js/zones.js"></script>
+</body>
+</html>

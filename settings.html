@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Settings | Dispatch</title>
+<meta name="description" content="Dispatch is a courier operations console: deliveries, riders, zones and reports in one place.">
+<script>(function(){try{var p=localStorage.getItem("dsp-theme")||"system",d=p==="dark"||(p==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.setAttribute("data-theme",d?"dark":"light")}catch(e){}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/console.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body data-page="settings" data-title="Settings">
+<div class="shell">
+<aside class="side" id="side"></aside>
+<div class="main">
+<header class="top" id="top"></header>
+<main class="content" id="main">
+<div class="grid cols-2 settings-grid">
+  <section class="panel" aria-labelledby="s-prof">
+    <header><h2 id="s-prof">Your profile</h2><p>Shown in the sidebar and on activity you take.</p></header>
+    <form class="pbody" id="prof" novalidate>
+      <div class="field" id="g-name"><label for="p-name">Name</label><input id="p-name" autocomplete="name"><span class="err" role="alert">Enter your name.</span></div>
+      <div class="field"><label for="p-role">Role</label><select id="p-role"><option>Dispatcher</option><option>Shift lead</option><option>Operations manager</option></select></div>
+      <div class="field" id="g-mail"><label for="p-mail">Email</label><input id="p-mail" type="email" autocomplete="email"><span class="err" role="alert">Enter an email address like name@company.pk.</span></div>
+      <button class="btn" type="submit">Save profile</button>
+    </form>
+  </section>
+  <section class="panel" aria-labelledby="s-hours">
+    <header><h2 id="s-hours">Service hours</h2><p>Orders placed outside these hours are queued for the next day.</p></header>
+    <form class="pbody" id="hours" novalidate>
+      <div class="chips" id="days" role="group" aria-label="Days of service" style="margin-bottom:14px"></div>
+      <div class="two"><div class="field"><label for="h-open">Opens</label><input id="h-open" type="time"></div><div class="field" id="g-close"><label for="h-close">Closes</label><input id="h-close" type="time"><span class="err" role="alert">Closing time must be after opening time.</span></div></div>
+      <button class="btn" type="submit">Save hours</button>
+    </form>
+  </section>
+  <section class="panel" aria-labelledby="s-notif">
+    <header><h2 id="s-notif">Notifications</h2><p>Choose what Dispatch tells you about.</p></header>
+    <div class="pbody" id="notif"></div>
+  </section>
+  <section class="panel" aria-labelledby="s-look">
+    <header><h2 id="s-look">Appearance and data</h2></header>
+    <div class="pbody">
+      <div class="field"><span class="lbl" id="th-l">Theme</span><div class="seg" role="radiogroup" aria-labelledby="th-l" id="theme-seg" style="justify-self:start"><button type="button" role="radio" data-t="system">System</button><button type="button" role="radio" data-t="light">Light</button><button type="button" role="radio" data-t="dark">Dark</button></div></div>
+      <div class="field"><span class="lbl">Sample data</span><p class="muted" id="reset-note" style="font-size:.9rem"></p><button class="btn danger" type="button" id="reset" style="justify-self:start">Reset sample data</button></div>
+    </div>
+  </section>
+</div>
+<dialog class="dlg" id="rdlg" aria-labelledby="r-t"><form method="dialog" id="rf"><header><h2 id="r-t">Reset sample data?</h2></header><div class="db"><p>This clears every rider you added and every change you made to deliveries and riders. Your profile and settings stay as they are.</p></div><footer><button class="btn ghost" type="button" id="r-x">Cancel</button><button class="btn danger" type="submit">Reset data</button></footer></form></dialog>
+</main>
+</div>
+</div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/charts.js"></script>
+<script src="assets/js/settings.js"></script>
+</body>
+</html>

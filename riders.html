@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Riders | Dispatch</title>
+<meta name="description" content="Dispatch is a courier operations console: deliveries, riders, zones and reports in one place.">
+<script>(function(){try{var p=localStorage.getItem("dsp-theme")||"system",d=p==="dark"||(p==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.setAttribute("data-theme",d?"dark":"light")}catch(e){}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/console.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body data-page="riders" data-title="Riders">
+<div class="shell">
+<aside class="side" id="side"></aside>
+<div class="main">
+<header class="top" id="top"></header>
+<main class="content" id="main">
+<div class="tools" role="search">
+  <div class="search"><label class="sr" for="q">Search riders</label><input class="ctl" id="q" type="search" placeholder="Search name, ID or phone" autocomplete="off"></div>
+  <label class="sr" for="veh">Vehicle</label><select class="ctl" id="veh"><option value="">All vehicles</option><option>Motorbike</option><option>Van</option><option>Bicycle</option></select>
+  <label class="sr" for="zone">Zone</label><select class="ctl" id="zone"><option value="">All zones</option></select>
+  <span style="flex:1"></span>
+  <button class="btn" type="button" id="add">Add rider</button>
+</div>
+<div class="chips" id="chips" role="group" aria-label="Filter by status" style="margin-bottom:12px"></div>
+<div class="tablewrap">
+  <table class="t" id="tbl">
+    <caption class="sr">Riders</caption>
+    <thead><tr>
+      <th scope="col" aria-sort="none"><button type="button" data-k="name">Rider</button></th>
+      <th scope="col" aria-sort="none"><button type="button" data-k="status">Status</button></th>
+      <th scope="col" aria-sort="none"><button type="button" data-k="vehicle">Vehicle</button></th>
+      <th scope="col" aria-sort="none"><button type="button" data-k="zone">Zone</button></th>
+      <th scope="col" class="r" aria-sort="none"><button type="button" data-k="delivered">Delivered today</button></th>
+      <th scope="col" class="r" aria-sort="none"><button type="button" data-k="open">Open orders</button></th>
+      <th scope="col" class="r" aria-sort="none"><button type="button" data-k="ontime">On-time today</button></th>
+      <th scope="col" class="r" aria-sort="none"><button type="button" data-k="rating">Rating</button></th>
+    </tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <div class="empty" id="none" hidden><h3>No riders match these filters</h3>Try another status or clear the search.</div>
+</div>
+<p class="note-line" id="count" aria-live="polite"></p>
+
+<dialog class="dlg" id="adddlg" aria-labelledby="add-t">
+  <form id="addf" novalidate>
+    <header><h2 id="add-t">Add a rider</h2></header>
+    <div class="db">
+      <div class="field" id="g-name"><label for="f-name">Full name</label><input id="f-name" autocomplete="off"><span class="err" role="alert">Enter the rider’s full name.</span></div>
+      <div class="field" id="g-phone"><label for="f-phone">Mobile number</label><input id="f-phone" inputmode="tel" placeholder="0300 1234567" autocomplete="off"><span class="hint">Pakistani mobile number, for example 0300 1234567.</span><span class="err" role="alert">Enter a valid mobile number, like 0300 1234567.</span></div>
+      <div class="field"><label for="f-veh">Vehicle</label><select id="f-veh"><option>Motorbike</option><option>Van</option><option>Bicycle</option></select></div>
+      <div class="field"><label for="f-zone">Home zone</label><select id="f-zone"></select></div>
+    </div>
+    <footer><button class="btn ghost" type="button" id="add-x">Cancel</button><button class="btn" type="submit">Add rider</button></footer>
+  </form>
+</dialog>
+</main>
+</div>
+</div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/charts.js"></script>
+<script src="assets/js/riders.js"></script>
+</body>
+</html>

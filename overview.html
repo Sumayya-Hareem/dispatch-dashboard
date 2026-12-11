@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Overview | Dispatch</title>
+<meta name="description" content="Dispatch is a courier operations console: deliveries, riders, zones and reports in one place.">
+<script>(function(){try{var p=localStorage.getItem("dsp-theme")||"system",d=p==="dark"||(p==="system"&&matchMedia("(prefers-color-scheme: dark)").matches);document.documentElement.setAttribute("data-theme",d?"dark":"light")}catch(e){}})()</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/console.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+</head>
+<body data-page="overview" data-title="Overview">
+<div class="shell">
+<aside class="side" id="side"></aside>
+<div class="main">
+<header class="top" id="top"></header>
+<main class="content" id="main">
+<div class="stats" id="stats" aria-label="Key numbers for today"></div>
+<div class="grid cols-main">
+  <section class="panel" id="p-hourly" aria-labelledby="h-hourly">
+    <header><h2 id="h-hourly">Orders received per hour</h2><p>Today, 08:00 to now</p></header>
+    <div class="pbody"><div id="c-hourly"></div></div>
+  </section>
+  <section class="panel" id="p-status" aria-labelledby="h-status">
+    <header><h2 id="h-status">Where today’s deliveries are</h2><p id="status-sub"></p></header>
+    <div class="pbody"><div id="c-status"></div><dl class="kv open-kv" id="open-kv"></dl></div>
+  </section>
+</div>
+<div class="grid cols-main" style="margin-top:16px">
+  <section class="panel" aria-labelledby="h-att">
+    <header><h2 id="h-att">Needs attention</h2><a class="btn ghost sm" href="deliveries.html?status=delayed">See all delayed</a><p>Late deliveries and orders still waiting for a rider</p></header>
+    <div class="pbody" style="padding-top:10px"><div class="tablewrap" style="box-shadow:none;border-radius:8px"><table class="t" id="att"><caption class="sr">Deliveries that need attention</caption></table></div></div>
+  </section>
+  <section class="panel" id="p-late" aria-labelledby="h-late">
+    <header><h2 id="h-late">Late deliveries by zone</h2><p>Share of today’s orders that were late or are delayed</p></header>
+    <div class="pbody"><div id="c-late"></div></div>
+  </section>
+</div>
+</main>
+</div>
+</div>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/charts.js"></script>
+<script src="assets/js/overview.js"></script>
+</body>
+</html>

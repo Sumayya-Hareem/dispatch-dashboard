@@ -1,0 +1,101 @@
+/* Page-specific styles: sign in, overview, deliveries, map, riders, zones, reports, settings. */
+
+/* ---------- sign in ---------- */
+.signin{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);min-height:100vh;background:var(--surface)}
+.si-form{display:flex;align-items:center;justify-content:center;padding:32px 28px}
+.si-in{width:100%;max-width:380px}
+.si-in .brand{display:flex;align-items:center;gap:10px;margin-bottom:44px;color:var(--ink);font-weight:600;font-size:1.15rem;text-decoration:none}
+.si-in .brand svg{width:30px;height:30px}
+.si-in h1{font-size:1.7rem;letter-spacing:-.02em}
+.si-in .lead{margin:6px 0 26px}
+.btn.wide{width:100%;padding:10px 14px}
+.or{display:flex;align-items:center;gap:12px;margin:18px 0;color:var(--muted);font-size:.84rem}
+.or::before,.or::after{content:"";flex:1;height:1px;background:var(--line)}
+.fine{margin-top:20px;font-size:.82rem}
+.si-art{position:relative;overflow:hidden;background:#1a2634}
+.si-photo{position:absolute;inset:0}
+.si-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.si-photo.noimg{background:linear-gradient(135deg,#1c2b3d,#27405f 60%,#c99a1a)}
+.si-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,16,24,.05) 30%,rgba(10,16,24,.82))}
+.si-caption{position:absolute;left:36px;right:36px;bottom:34px;color:#fff;max-width:520px}
+.si-big{font-size:2.1rem;font-weight:600;letter-spacing:-.025em;line-height:1.15}
+.si-caption p+p{margin-top:8px;color:#d3dce7;font-size:.95rem}
+@media (max-width:860px){.signin{grid-template-columns:1fr}.si-art{display:none}.si-in .brand{margin-bottom:30px}}
+
+/* ---------- generic page bits ---------- */
+.page-sub{margin:-4px 0 16px;color:var(--muted)}
+.attn-row{display:flex;align-items:center;gap:10px}
+.attn-lead{font-weight:500}
+.panel .tablewrap{border:0;box-shadow:none}
+.note-line{margin-top:14px;color:var(--muted);font-size:.84rem}
+.foot-line{margin:26px 0 0;padding-top:14px;border-top:1px solid var(--line);color:var(--muted);font-size:.82rem}
+.main{display:flex;flex-direction:column}
+.content{flex:1}
+.chart-sm{min-height:120px}
+.pill-btns{display:flex;flex-wrap:wrap;gap:8px}
+
+.open-kv{margin:18px 0 0;padding-top:14px;border-top:1px solid var(--line)}
+.open-kv dd{margin:0;font-weight:600;text-align:right}
+.open-kv{grid-template-columns:minmax(0,1fr) auto}
+
+/* ---------- live map ---------- */
+.map-grid{grid-template-columns:minmax(0,2.2fr) minmax(290px,1fr);align-items:start}
+@media (max-width:1100px){.map-grid{grid-template-columns:minmax(0,1fr)}}
+.mapbox{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface-2)}
+.mapbox svg{display:block;width:100%;height:auto}
+.mapbox text{font:500 15px "IBM Plex Sans",system-ui,sans-serif;fill:var(--ink);pointer-events:none}
+.mapbox .zsub{font-weight:400;font-size:13px;fill:var(--muted)}
+.mapbox .zone{cursor:pointer}
+.mapbox .zone ellipse{fill:var(--accent);stroke:var(--axis);stroke-width:1.2}
+.mapbox .zone:hover ellipse,.mapbox .zone:focus-visible ellipse{stroke:var(--ink);stroke-width:2}
+.mapbox .zone.on ellipse{stroke:var(--ink);stroke-width:2.5}
+.mapbox .zone:focus{outline:none}
+.mapbox .water{fill:none;stroke:var(--seq2);stroke-width:14;stroke-linecap:round;opacity:.55}
+.mapbox .canal{fill:none;stroke:var(--seq2);stroke-width:5;stroke-linecap:round;opacity:.6}
+.mapbox .road{fill:none;stroke:var(--axis);stroke-width:2;opacity:.55;stroke-dasharray:2 7;stroke-linecap:round}
+.mapbox .wl{fill:var(--muted);font-style:italic;font-weight:400;font-size:13px}
+.mapbox .rider{cursor:pointer}
+.mapbox .rider .m{stroke:var(--surface);stroke-width:2}
+.mapbox .rider:focus{outline:none}
+.mapbox .rider:focus-visible .ring,.mapbox .rider.on .ring{stroke:var(--ink);opacity:1}
+.mapbox .rider .ring{fill:none;stroke:var(--ink);stroke-width:2;opacity:0}
+.mapbox .rider.on .ring{opacity:1}
+.mapbox .k-route .m{fill:var(--accent)}
+.mapbox .k-idle .m{fill:var(--s3)}
+.mapbox .k-break .m{fill:var(--warn)}
+.mapbox .k-offline .m{fill:var(--surface);stroke:var(--neutral);stroke-width:2}
+.maplegend{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:12px;font-size:.84rem;color:var(--muted);align-items:center}
+.maplegend .mk{display:inline-flex;align-items:center;gap:6px;color:var(--ink)}
+.maplegend svg{width:14px;height:14px}
+.ramp{display:inline-flex;align-items:center;gap:8px}
+.ramp i{display:block;width:96px;height:10px;border-radius:5px;background:linear-gradient(90deg,color-mix(in srgb,var(--accent) 8%,var(--surface-2)),color-mix(in srgb,var(--accent) 62%,var(--surface-2)));border:1px solid var(--line)}
+#detail .pbody{padding-top:10px}
+.rlist{list-style:none;margin:0;padding:0;max-height:430px;overflow:auto}
+.rlist li+li{border-top:1px solid var(--line)}
+.rlist button{display:flex;align-items:center;gap:10px;width:100%;padding:9px 4px;border:0;background:none;text-align:left}
+.rlist button:hover{background:var(--surface-2)}
+.rlist .nm{font-weight:500;margin-right:auto}
+.minilist{list-style:none;margin:0;padding:0}
+.minilist li{display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:.9rem}
+.backlink{margin-bottom:12px}
+
+/* ---------- zones ---------- */
+.stats-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){.stats-3{grid-template-columns:minmax(0,1fr)}}
+.load{display:flex;align-items:center;gap:10px;min-width:190px}
+.load .track{position:relative;flex:1;min-width:90px;height:8px;border-radius:4px;background:var(--grid);overflow:hidden}
+.load .fill{position:absolute;left:0;top:0;bottom:0;border-radius:4px;background:var(--accent)}
+.load .fill.over{background:var(--crit)}
+.load .pct{min-width:44px;text-align:right;font-variant-numeric:tabular-nums}
+.st-busy svg{stroke:var(--warn)}.st-over svg{stroke:var(--crit)}.st-ok svg{stroke:var(--good)}
+
+/* ---------- reports ---------- */
+.stats-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media (max-width:900px){.stats-4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ---------- settings ---------- */
+.settings-grid{align-items:start}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:480px){.two{grid-template-columns:1fr}}
+#notif .switch{display:flex;width:100%;padding:11px 0;border-top:1px solid var(--line)}
+#notif .switch:first-child{border-top:0;padding-top:2px}

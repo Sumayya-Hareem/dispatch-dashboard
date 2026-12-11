@@ -1,38 +1,66 @@
 # Dispatch
 
-A courier operations dashboard built with plain JavaScript and SVG, with no chart library. All the data is **sample data** generated in the browser from a fixed seed, so it looks the same on every visit. It is not real delivery data.
+A courier operations console built with plain HTML, CSS and JavaScript. There is no build step, no framework and no backend. Serve the folder with any static web server (for example `python3 -m http.server`) and open `index.html`.
 
-## What it shows
+The company, riders, customers and every number are made up. It is a portfolio project: nothing is real and no orders are taken. The sample day is generated with a seeded random number generator, so the same figures appear on every visit.
 
-- A one-sentence summary at the top, written from the numbers for the chosen range and zone.
-- Four headline figures: deliveries, on-time rate, time per delivery and failed attempts. Each compares with the previous period and has a small trend line.
-- A daily deliveries line with the previous period drawn behind it. Hover or use the arrow keys to read any day.
-- Zones ranked as bars. Select a bar to filter the whole board to that zone.
-- A heatmap of average orders per hour by weekday.
-- A sortable rider table with a flag for riders below 88% on time.
-- Every chart has a Table view with the same numbers.
-- Light and dark themes follow the system setting.
+## Pages
 
-## How to run it
+| Page | What it does |
+|---|---|
+| `index.html` | Sign in with validation, or open the demo console. Any email address and a password of six or more characters works |
+| `overview.html` | Five headline numbers compared with the same time yesterday, orders per hour, delivery status mix, late share by zone and a short list of orders that need attention |
+| `deliveries.html` | 248 deliveries with search, status chips, zone and priority filters, sortable columns, paging, bulk assign, a detail drawer with a timeline, mark delivered or failed, and CSV export. `?status=` and `?open=` links work |
+| `map.html` | A simplified map of ten Lahore zones shaded by open orders, with riders shown as shapes (circle, triangle, square, hollow circle) so status is never colour alone. Riders drift slowly; movement can be paused and is off when the system asks for reduced motion |
+| `riders.html` | Rider table with filters and sorting, a rider panel with a seven-day chart, status and zone changes, and an add-rider form with phone number validation |
+| `zones.html` | Capacity by zone (a working rider carries about five open orders), with a "move a rider here" action |
+| `reports.html` | 7, 14 or 30 day ranges: deliveries per day, on-time rate, average time by zone and failure reasons. Every chart has a table view, and the range can be exported as CSV |
+| `settings.html` | Profile, service days and hours, notification switches, theme (system, light, dark) and a reset for the sample data |
 
-Open `index.html` in a browser.
+## How it is organised
 
-## How the code is organised
+```
+assets/css/console.css   design tokens (light and dark), shell, tables, forms, drawer, dialog, charts
+assets/css/pages.css     styles that belong to one page
+assets/js/data.js        seeded sample data and every number derived from it
+assets/js/app.js         sidebar, top bar, theme, sign-in check, icons, toast, drawer, CSV helper
+assets/js/charts.js      small SVG chart set: columns, line, horizontal bars, stacked bar, sparkline
+assets/js/<page>.js      one script per page
+assets/js/photos.js      the one photograph used (Pexels id and alt text)
+tests/                   Playwright tests (see below)
+tools/                   fetch_photos.py, make_credits.py
+```
 
-1. **Sample data**: a seeded random number generator builds 180 days of rows, one per rider per day. Weekday patterns, rain days and a slowdown in three zones over the last 40 days are built in so the dashboard has something to find.
-2. **Aggregation**: `sum(firstDay, lastDay, zone)` returns deliveries, on-time %, failed % and average minutes. Every number on the page comes from this one function, so the charts and tiles always agree.
-3. **State** `S` holds the range, the zone, the chart views and the table sort. `render()` redraws everything from it.
-4. **Charts** are drawn by small functions that build SVG elements: `renderLine`, `renderHeat`, and HTML bars in `renderZones`. Text is added with `textContent`, never as HTML.
-5. **Colour** follows a few rules: one blue for the series being read, grey for context, and a single blue ramp for magnitude on the heatmap. Status colours appear only with an icon and a word.
+Changes you make in the console (assigning a rider, marking a delivery, adding a rider) are kept in `localStorage` on top of the generated data. Settings, theme and the sign-in are stored there too. Nothing leaves the browser.
 
-## Design notes worth being able to explain
+## Design notes
 
-- One axis per chart. Two measures with different scales get two charts, not a second y-axis.
-- Tooltips never carry information alone: the table view and the table of riders have every number.
-- The previous period is a thin grey line behind the current one, so the reader compares without a second colour.
-- The heatmap uses five steps of one hue. Light means few orders, dark means many, and the scale is printed under it.
+- One signal colour (cobalt) on slate surfaces. Light and dark use the same tokens; dark is its own set of steps, not an inversion.
+- Chart colours were checked with a colour-blind simulation. Status colours are reserved (good, warning, serious, critical) and always come with an icon and a word.
+- Charts use one axis, thin marks, quiet gridlines, tooltips on hover and focus, arrow-key reading on the line chart, and a Table switch.
+- The layout works from a phone to a wide desktop: the sidebar becomes a menu, tables scroll sideways inside their frame, and the drawer fills the screen.
+- Keyboard: every control is reachable, dialogs and the drawer close with Escape and return focus.
 
-## Questions to be ready for
+## Tests
 
-- *Where would real data come from?* Replace the generated `rows` with a fetch from a deliveries API that returns the same fields: day, rider, zone, deliveries, on time, failed, and average minutes.
-- *Why no chart library?* To show how the charts work, and to keep the page one file. For a bigger product a library is the sensible choice.
+The tests need Playwright and a Chrome binary. Start a server in this folder, then run them:
+
+```
+python3 -m http.server 8803
+node tests/deliveries.test.js
+node tests/overview.test.js
+node tests/console.test.js
+```
+
+Set `PLAYWRIGHT_PATH`, `CHROME` or `BASE` if your setup differs.
+
+## Photo
+
+`tools/fetch_photos.py` downloads the sign-in photograph from Pexels into `assets/img/`. Until it is downloaded, the sign-in page shows a plain gradient. See `CREDITS.md`.
+
+## Things worth asking about in an interview
+
+- Why the sample data is seeded rather than random, and how that helps testing.
+- How the map avoids relying on colour alone, and how it respects reduced motion.
+- Why the on-time chart is its own chart instead of a second axis on the volume chart.
+- What would change with a real backend: `data.js` becomes an API client, and the `dsp:change` event becomes a subscription.
