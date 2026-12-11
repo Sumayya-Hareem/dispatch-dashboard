@@ -1,3 +1,3 @@
 window.PHOTOS = {
-  "signin": { "id": 13605035, "alt": "Yellow delivery vans parked in a row on a city street" }
+  "signin": { "id": 7706590, "alt": "A courier with a yellow delivery bag wheeling a bicycle along a city pavement" }
 };
